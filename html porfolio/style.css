@@ -1,0 +1,423 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700;800&display=swap');
+
+:root {
+    --main: #a86b8c;
+    --main-light: #b47ba4;
+    --dark-text: rgb(65, 45, 65);
+    --bg: #000;
+    --bg-box: #161116;
+    --text: #fff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border: none;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+}
+
+html {
+    font-size: 62.5%;
+    scroll-behavior: smooth;
+}
+
+body {
+    width: 100%;
+    overflow-x: hidden;
+    background: linear-gradient(to right, var(--main), var(--main-light));
+    color: var(--text);
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background: linear-gradient(to right, var(--main), var(--main-light));
+    z-index: 200;
+}
+
+header {
+    margin-top: 20px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem 9%;
+    background-color: var(--bg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 3rem;
+    color: var(--main);
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.1);
+}
+
+nav a {
+    font-size: 1.8rem;
+    color: #d9c9d3;
+    margin-left: 4rem;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a.active {
+    color: var(--main);
+    border-bottom: 3px solid var(--main);
+}
+
+section {
+    min-height: 100vh;
+    padding: 5rem 9% 5rem;
+    background-color: var(--bg);
+}
+
+span {
+    color: var(--main);
+}
+
+.section-title {
+    font-size: 4.5rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 5rem;
+}
+
+.section-title::after {
+    content: '';
+    display: block;
+    width: 8rem;
+    height: 0.4rem;
+    background-color: var(--main);
+    border-radius: 1rem;
+    margin: 1rem auto 0;
+}
+
+.profile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8rem;
+}
+
+.profile .profile-img h1,
+.profile-info h1 {
+    font-size: 6rem;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.profile-info h3 {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.profile-info p {
+    font-size: 1.6rem;
+    line-height: 1.6;
+    max-width: 60rem;
+}
+
+.profile-img {
+    border-radius: 50%;
+}
+
+.profile-img img {
+    position: relative;
+    display: block;
+    width: 32vw;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 50%;
+    box-shadow: 0 0 25px var(--main);
+    cursor: pointer;
+    transition: 0.2s linear;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 4rem;
+    height: 4rem;
+    background-color: transparent;
+    color: var(--text);
+    border: 0.2rem solid var(--main);
+    font-size: 2rem;
+    border-radius: 50%;
+    margin: 3rem 1.5rem 3rem 0;
+    transition: 0.3s ease;
+}
+
+.social-icons a:hover {
+    background-color: var(--main);
+    color: white;
+    transform: scale(1.2);
+    box-shadow: 0 0 25px var(--main);
+}
+
+.typing-text {
+    font-size: 34px;
+    font-weight: 600;
+    min-height: 1.4em;
+}
+
+.typing-text span::after {
+    content: "";
+    display: inline-block;
+    width: 3px;
+    height: 0.9em;
+    margin-left: 4px;
+    vertical-align: middle;
+    background-color: var(--main);
+    animation: cursor 0.7s infinite;
+}
+
+@keyframes cursor {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+.skills,
+.contact {
+    padding-top: 12rem;
+}
+
+.skills-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+}
+
+.skills-box {
+    background-color: var(--bg-box);
+    border: 0.2rem solid var(--main);
+    border-radius: 2rem;
+    padding: 3rem;
+}
+
+.skills-box h3 {
+    font-size: 2.6rem;
+    margin-bottom: 3rem;
+}
+
+/* Skill bars */
+.skill {
+    margin-bottom: 2.5rem;
+}
+
+.skill-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.6rem;
+    margin-bottom: 0.8rem;
+}
+
+.bar {
+    width: 100%;
+    height: 1rem;
+    background-color: #2d232d;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    background: linear-gradient(to right, var(--main), var(--main-light));
+    border-radius: 1rem;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.tag {
+    font-size: 1.6rem;
+    color: var(--text);
+    border: 0.2rem solid var(--main);
+    padding: 0.8rem 2rem;
+    border-radius: 3rem;
+    transition: 0.3s ease;
+}
+
+.tag:hover {
+    background-color: var(--main);
+    transform: scale(1.05);
+}
+
+.contact {
+    display: flex;
+    flex-direction: column;
+}
+
+.contact-wrapper {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 5rem;
+    flex: 1;
+}
+
+.contact-text {
+    font-size: 1.8rem;
+    line-height: 1.7;
+    margin-bottom: 3rem;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.contact-item i {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 5rem;
+    height: 5rem;
+    font-size: 2rem;
+    color: var(--main);
+    border: 0.2rem solid var(--main);
+    border-radius: 50%;
+}
+
+.contact-item p {
+    font-size: 1.7rem;
+    overflow-wrap: anywhere;
+}
+
+/* Form */
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 1.5rem 2rem;
+    font-size: 1.6rem;
+    color: var(--text);
+    background-color: var(--bg-box);
+    border: 0.2rem solid var(--main);
+    border-radius: 1rem;
+    resize: none;
+}
+
+.contact-form input::placeholder,
+.contact-form textarea::placeholder {
+    color: #a99aa4;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    box-shadow: 0 0 15px var(--main);
+}
+
+.contact-form button {
+    align-self: flex-start;
+    padding: 1.3rem 4rem;
+    font-size: 1.7rem;
+    font-weight: 600;
+    color: white;
+    background-color: var(--main);
+    border-radius: 1rem;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.contact-form button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px var(--main);
+}
+
+footer {
+    margin-top: 6rem;
+    text-align: center;
+    font-size: 1.4rem;
+    color: #a99aa4;
+}
+
+@media (max-width: 1000px) {
+    .profile {
+        gap: 4rem;
+    }
+}
+
+@media (max-width: 995px) {
+    header {
+        padding: 1rem 5%;
+    }
+
+    nav a {
+        font-size: 1.5rem;
+        margin-left: 2rem;
+    }
+
+    .profile {
+        flex-direction: column;
+        padding-top: 12rem;
+    }
+
+    .profile-info h1 {
+        font-size: 5rem;
+    }
+
+    .profile-info h3 {
+        font-size: 2.5rem;
+    }
+
+    .profile-img img {
+        width: 60vw;
+    }
+
+    .skills-wrapper,
+    .contact-wrapper {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 500px) {
+    .logo {
+        font-size: 2.4rem;
+    }
+
+    nav a {
+        font-size: 1.3rem;
+        margin-left: 1.2rem;
+    }
+
+    .profile-info h1 {
+        font-size: 3.6rem;
+    }
+
+    .typing-text {
+        font-size: 24px;
+    }
+
+    .section-title {
+        font-size: 3.5rem;
+    }
+}

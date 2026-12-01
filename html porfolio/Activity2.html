@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>My Profile Page</title>
+</head>
+
+<body>
+    <header>
+        <a href="Activity2.html" class="logo">Aquira</a>
+
+        <nav>
+            <a href="Activity2.html" class="active">Profile</a>
+            <a href="skills.html">Skills</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="profile">
+        <div class="profile-img">
+            <img src="profile.png" alt="Profile Picture">
+        </div>
+        <div class="profile-info">
+            <h1>Hello! I'm <span>Aquira Rose Murillo</span></h1>
+            <h3 class="typing-text">I'm a <span></span></h3>
+            <p>I'm a passionate and a dedicated individual to being better than I was yesterday. Learning new skills and technologies is what drives me to excel in my field.</p>
+            <div class="social-icons">
+                <a href="https://www.linkedin.com/in/aquira-rose-murillo-33497237a/"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://www.facebook.com/aquirarose.murillo.1/"><i class="fa-brands fa-facebook"></i></a>
+                <a href="https://www.instagram.com/222quii/"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const words = [
+            "2nd Year IT Student",
+            "Make-up Artist",
+            "Cosplayer",
+            "Music Enthusiast",
+            "Future Millionaire"
+        ];
+
+        const typed = document.querySelector('.typing-text span');
+        let wordIndex = 0;
+        let charIndex = 0;
+        let deleting = false;
+
+        function type() {
+            const word = words[wordIndex];
+            typed.textContent = word.substring(0, charIndex);
+
+            if (!deleting && charIndex < word.length) {
+                charIndex++;
+                setTimeout(type, 100);
+            } else if (!deleting) {
+                deleting = true;
+                setTimeout(type, 1500);
+            } else if (charIndex > 0) {
+                charIndex--;
+                setTimeout(type, 50);
+            } else {
+                deleting = false;
+                wordIndex = (wordIndex + 1) % words.length;
+                setTimeout(type, 300);
+            }
+        }
+
+        type();
+    </script>
+</body>
+
+</html>
