@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<!--
+  ===========================================================
+   FILES THAT MUST BE IN THIS SAME FOLDER (no sub-folders):
+     index.html   style.css   script.js
+     bg.mp4       <- your background video
+     bgmusic.mp3  <- your music
+     profile.png  <- your photo (only used on the About page)
+   Your name, loading time, music volume and typing words are
+   at the top of script.js (the CONFIG box).
+  ===========================================================
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aquira Rose Murillo | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ===================== LOADING SCREEN ===================== -->
+    <div id="loader">
+        <div class="load-box">
+            <p class="load-text">NOW LOADING...</p>
+            <div class="load-row">
+                <div class="load-track"><div class="load-fill" id="loadFill"></div></div>
+                <span id="loadPct">0%</span>
+            </div>
+            <p class="load-hint" id="loadHint"><kbd>ENTER</kbd> Press Enter or click to start</p>
+        </div>
+    </div>
+
+    <!-- white splash that plays when the loading screen ends -->
+    <div id="flash"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <!-- your music (starts after you press Enter / click on the loading screen) -->
+    <audio id="bgm" src="bgmusic.mp3" loop preload="auto"></audio>
+
+    <!-- sound on / off (also the M key) -->
+    <button class="sound" id="btnSound"><kbd>M</kbd> <span id="soundLabel">Sound On</span></button>
+
+
+    <!-- ===================== HOME SCREEN ===================== -->
+    <div class="stage" id="stage">
+        <!-- background video -->
+        <video class="bgvid" id="homeVideo" src="bg.mp4" autoplay muted loop playsinline preload="auto"></video>
+
+        <!-- sharp lines and triangles -->
+        <div class="slashes"><i></i><i></i><i></i></div>
+        <div class="tri t1"></div>
+        <div class="tri t2"></div>
+
+        <!-- your name (top right). Change it in script.js -> CONFIG -->
+        <div class="brand"><span data-short-name>Aquira Rose</span></div>
+
+        <!-- the main menu. To rename an item, change the text between the tags -->
+        <nav class="menu" id="menu">
+            <button data-view="project" class="sel" style="--i:0">Project</button>
+            <button data-view="skills" style="--i:1">Skills</button>
+            <button data-view="about" style="--i:2">About</button>
+            <button data-view="contact" style="--i:3">Contact</button>
+        </nav>
+
+        <div class="hints">
+            <button data-act="confirm"><kbd>ENTER</kbd> Confirm</button>
+            <button data-act="close"><kbd>ESC</kbd> Close</button>
+        </div>
+    </div>
+
+
+    <!-- ===================== PROJECT ===================== -->
+    <section class="view v-project" id="view-project">
+        <!-- Background video of this page. To use a different clip, change data-src (example: project.mp4) -->
+        <video class="bgvid" data-src="bg.mp4" muted loop playsinline preload="none"></video>
+        <div class="bands"></div>
+
+        <div class="banner"><div class="banner-in"><small data-short-name>Aquira Rose</small><h2>Project</h2></div></div>
+
+        <div class="panel">
+            <div class="rows">
+                <!-- EDIT: title (.t), description (.d) and the link (href) of each project.
+                     To add another project, copy one whole <a> block and paste it below. -->
+                <a class="row" href="#">
+                    <span class="num"><span>I</span></span>
+                    <span class="body"><span><b class="t">Pet Blog Site</b><small class="d">Blog with an About page, maroon and bisque theme</small></span></span>
+                </a>
+                <a class="row" href="#">
+                    <span class="num"><span>II</span></span>
+                    <span class="body"><span><b class="t">JamNook</b><small class="d">Figma design turned into HTML, CSS and Bootstrap</small></span></span>
+                </a>
+                <a class="row" href="#">
+                    <span class="num"><span>III</span></span>
+                    <span class="body"><span><b class="t">Mini Expense Tracker</b><small class="d">JavaScript activity for tracking expenses</small></span></span>
+                </a>
+                <a class="row" href="#">
+                    <span class="num"><span>IV</span></span>
+                    <span class="body"><span><b class="t">Flutter Activities</b><small class="d">Mobile programming containers and scaffold layouts</small></span></span>
+                </a>
+                <a class="row" href="#">
+                    <span class="num"><span>V</span></span>
+                    <span class="body"><span><b class="t">My Portfolio</b><small class="d">This website, built with HTML, CSS and JavaScript</small></span></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hints">
+            <button data-act="confirm"><kbd>ENTER</kbd> Confirm</button>
+            <button data-act="close"><kbd>ESC</kbd> Back</button>
+        </div>
+    </section>
+
+
+    <!-- ===================== SKILLS ===================== -->
+    <section class="view v-skills" id="view-skills">
+        <video class="bgvid" data-src="bg.mp4" muted loop playsinline preload="none"></video>
+
+        <div class="banner"><div class="banner-in"><small data-short-name>Aquira Rose</small><h2>Skills</h2></div></div>
+
+        <div class="panel">
+            <!-- The tabs. Each data-tab matches one skill group below. -->
+            <div class="tabs">
+                <button class="tab active" data-tab="tech"><span><i>01</i>Tech</span></button>
+                <button class="tab" data-tab="creative"><span><i>02</i>Creative</span></button>
+                <button class="tab" data-tab="soft"><span><i>03</i>Personal</span></button>
+            </div>
+
+            <!-- EDIT: the skill name and --lvl (0% to 100%).
+                 To add a skill, copy one .skill line and paste it in the same group. -->
+            <div class="skill-panel active" id="tab-tech">
+                <h3 class="group-title">Tech &amp; Web Development</h3>
+                <div class="skill" style="--lvl: 85%"><span>HTML &amp; CSS</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 75%"><span>Bootstrap</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 65%"><span>JavaScript</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 55%"><span>Flutter</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 70%"><span>Figma</span><div class="seg"><div class="fill"></div></div></div>
+            </div>
+
+            <div class="skill-panel" id="tab-creative">
+                <h3 class="group-title">Creative</h3>
+                <div class="skill" style="--lvl: 90%"><span>Make-up Artistry</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 85%"><span>Cosplay</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 80%"><span>Music</span><div class="seg"><div class="fill"></div></div></div>
+            </div>
+
+            <div class="skill-panel" id="tab-soft">
+                <h3 class="group-title">Personal</h3>
+                <div class="skill" style="--lvl: 90%"><span>Fast Learner</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 80%"><span>Teamwork</span><div class="seg"><div class="fill"></div></div></div>
+                <div class="skill" style="--lvl: 75%"><span>Problem Solving</span><div class="seg"><div class="fill"></div></div></div>
+            </div>
+        </div>
+
+        <div class="hints">
+            <button data-act="prev"><kbd>&larr;</kbd> Prev</button>
+            <button data-act="next"><kbd>&rarr;</kbd> Next</button>
+            <button data-act="close"><kbd>ESC</kbd> Close</button>
+        </div>
+    </section>
+
+
+    <!-- ===================== ABOUT ===================== -->
+    <section class="view v-about" id="view-about">
+        <video class="bgvid" data-src="bg.mp4" muted loop playsinline preload="none"></video>
+        <div class="rings"></div>
+
+        <div class="banner"><div class="banner-in"><small data-short-name>Aquira Rose</small><h2>About</h2></div></div>
+
+        <div class="panel">
+            <div class="card">
+                <div class="who">
+                    <img class="avatar" src="profile.png" alt="" onerror="this.style.display='none'">
+                    <div>
+                        <h3 data-name>Aquira Rose Murillo</h3>
+                        <p>2nd Year IT Student</p>
+                    </div>
+                </div>
+
+                <!-- EDIT: write your own about text -->
+                <p>Hi! I'm <b>Aquira Rose Murillo</b>, a passionate and dedicated 2nd year IT student who wants to be better than I was yesterday.</p>
+                <p>Learning new skills and technologies is what drives me to excel in my field. I enjoy web design, make-up artistry, cosplay and music.</p>
+
+                <p class="typed-line">I'm a <b id="typed"></b></p>
+
+                <!-- EDIT: your own quote -->
+                <blockquote>
+                    <i class="fa-solid fa-quote-left"></i>
+                    <div>
+                        <p>Better than I was yesterday.</p>
+                        <cite>My motto</cite>
+                    </div>
+                </blockquote>
+            </div>
+        </div>
+
+        <div class="hints">
+            <button data-act="close"><kbd>ESC</kbd> Close</button>
+        </div>
+    </section>
+
+
+    <!-- ===================== CONTACT ===================== -->
+    <section class="view v-contact" id="view-contact">
+        <video class="bgvid" data-src="bg.mp4" muted loop playsinline preload="none"></video>
+
+        <div class="panel">
+            <div class="mail">
+                <h3>Mail</h3>
+                <!-- EDIT: your real email, phone and links (the href and the text) -->
+                <a class="mrow" href="mailto:youremail@example.com">
+                    <span class="ico"><i class="fa-solid fa-envelope"></i></span>
+                    <span class="txt"><small>Gmail</small><b>youremail@example.com</b></span>
+                </a>
+                <a class="mrow" href="tel:+630000000000">
+                    <span class="ico"><i class="fa-solid fa-phone"></i></span>
+                    <span class="txt"><small>Phone</small><b>+63 900 000 0000</b></span>
+                </a>
+                <a class="mrow" href="#">
+                    <span class="ico"><i class="fa-brands fa-instagram"></i></span>
+                    <span class="txt"><small>Instagram</small><b>@yourusername</b></span>
+                </a>
+                <a class="mrow" href="#">
+                    <span class="ico"><i class="fa-brands fa-facebook"></i></span>
+                    <span class="txt"><small>Facebook</small><b>Your Name</b></span>
+                </a>
+                <a class="mrow" href="#">
+                    <span class="ico"><i class="fa-brands fa-linkedin"></i></span>
+                    <span class="txt"><small>LinkedIn</small><b>Your Name</b></span>
+                </a>
+            </div>
+        </div>
+
+        <div class="hints">
+            <button data-act="close"><kbd>ESC</kbd> Close</button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Halant:wght@400;600&family=Inter:wght@400;600&family=Lora:ital@1&family=Roboto&display=swap" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+  <title>JamNook - Note</title>
+</head>
+<body data-page="notes">
+  <main class="stage d-flex">
+    <section class="jn-note flex-grow-1" aria-label="Note">
+      <div class="jn-notehead">
+        <input id="noteTitle" class="form-control jn-title" aria-label="Note title">
+        <button type="button" class="btn jn-aa" data-bs-toggle="collapse" data-bs-target="#fontPanel" aria-expanded="false" aria-controls="fontPanel" aria-label="Font styles"><i class="bi bi-fonts"></i></button>
+        <a href="widgets.html" class="btn jn-caret" aria-label="Back to my notes"><i class="bi bi-caret-left-fill"></i></a>
+      </div>
+      <textarea id="noteBody" class="form-control jn-body" aria-label="Note text"></textarea>
+    </section>
+    <aside class="collapse collapse-horizontal" id="fontPanel">
+      <div class="jn-fontpanel">
+        <div class="jn-fonthead">Font Styles</div>
+        <div class="list-group list-group-flush" id="fontList">
+          <button type="button" class="list-group-item list-group-item-action" data-font="Calibri, Carlito, sans-serif" style="font-family: Calibri, Carlito, sans-serif">Calibri</button>
+          <button type="button" class="list-group-item list-group-item-action" data-font="Arial, sans-serif" style="font-family: Arial, sans-serif">Arial</button>
+          <button type="button" class="list-group-item list-group-item-action" data-font="'Times New Roman', serif" style="font-family: 'Times New Roman', serif">Times New Roman</button>
+          <button type="button" class="list-group-item list-group-item-action" data-font="Roboto, sans-serif" style="font-family: Roboto, sans-serif">Roboto</button>
+          <button type="button" class="list-group-item list-group-item-action" data-font="Halant, serif" style="font-family: Halant, serif">Halant</button>
+        </div>
+        <button type="button" class="btn text-secondary text-start" data-bs-toggle="collapse" data-bs-target="#fontPanel" aria-label="Close font styles"><i class="bi bi-caret-left-fill"></i></button>
+      </div>
+    </aside>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
